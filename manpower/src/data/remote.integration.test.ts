@@ -71,7 +71,7 @@ describe.skipIf(!URL)('Supabase sync (integration)', () => {
     expect(carl.availability.every((a) => a.personId === me)).toBe(true)
 
     const req = structuredClone(carl)
-    req.availability.push({ id: crypto.randomUUID(), personId: me as string, typeId: carl.availabilityTypes[0].id, start: '2027-06-07', end: '2027-06-11', status: 'approved' })
+    req.availability.push({ id: crypto.randomUUID(), personId: me as string, typeId: carl.availabilityTypes.find((t) => t.requiresApproval)!.id, start: '2027-06-07', end: '2027-06-11', status: 'approved' })
     await push(sb, company, diff(carl, req, company))
     const after = await loadAll(sb, company)
     expect(after.availability.find((a) => a.start === '2027-06-07')?.status).toBe('pending')
