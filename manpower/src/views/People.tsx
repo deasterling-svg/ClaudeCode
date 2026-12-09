@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useLookups, useStore } from '../store'
 import type { AppRole, AvailabilityEntry, Crew, Person } from '../types'
 import { fmt, today, uid } from '../lib/dates'
-import { Field, Modal } from '../components/ui'
+import { ConfirmButton, Field, Modal } from '../components/ui'
 
 const ROLES: { value: AppRole; label: string }[] = [
   { value: 'admin', label: 'Office admin' },
@@ -113,7 +113,6 @@ function PersonModal({ initial, onClose }: { initial: Partial<Person>; onClose: 
     onClose()
   }
   const del = () => {
-    if (!confirm(`Remove ${p.name}? Their assignments and time off are removed too.`)) return
     update((d) => {
       d.people = d.people.filter((x) => x.id !== p.id)
       d.assignments = d.assignments.filter((x) => x.personId !== p.id)
@@ -132,7 +131,7 @@ function PersonModal({ initial, onClose }: { initial: Partial<Person>; onClose: 
       wide
       title={isNew ? (p.planned ? 'Plan a hire' : 'Add person') : p.name ?? ''}
       onClose={onClose}
-      footer={<>{!isNew && <button className="btn danger" style={{ marginRight: 'auto' }} onClick={del}>Remove person</button>}<button className="btn" onClick={onClose}>Cancel</button><button className="btn primary" disabled={!valid} onClick={save}>Save</button></>}
+      footer={<>{!isNew && <ConfirmButton style={{ marginRight: 'auto' }} label="Remove person" confirmLabel="Click again: removes their assignments and time off too" onConfirm={del} />}<button className="btn" onClick={onClose}>Cancel</button><button className="btn primary" disabled={!valid} onClick={save}>Save</button></>}
     >
       <div className="form">
         <Field label="Name"><input type="text" value={p.name ?? ''} onChange={(e) => setP({ ...p, name: e.target.value })} /></Field>

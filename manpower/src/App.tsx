@@ -27,7 +27,7 @@ function useHashRoute(): [string, (r: string) => void] {
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
-  return [route, (r) => { window.location.hash = '/' + r }]
+  return [route, (r) => { window.location.hash = r }]
 }
 
 export function App() {
@@ -36,14 +36,14 @@ export function App() {
   const me = viewer.personId ? db.people.find((p) => p.id === viewer.personId) : null
   const crewView = me && (me.role === 'crew' || me.role === 'foreman')
   const pending = db.availability.filter((a) => a.status === 'pending').length
-  const [view, param] = route.split('/')
+  const [view, param] = route.startsWith('project-') ? ['project', route.slice(8)] : [route, '']
 
   let body
   if (crewView) body = <MyPortal personId={me.id} />
   else if (view === 'project' && param) body = <ProjectDetail id={param} back={() => go('projects')} />
   else if (view === 'forecast') body = <Forecast />
   else if (view === 'schedule') body = <Schedule />
-  else if (view === 'projects') body = <Projects open={(id) => go('project/' + id)} />
+  else if (view === 'projects') body = <Projects open={(id) => go('project-' + id)} />
   else if (view === 'people') body = <People />
   else if (view === 'timeoff') body = <TimeOff />
   else if (view === 'settings') body = <Settings />

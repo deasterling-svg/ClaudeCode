@@ -4,7 +4,7 @@ import type { Phase, Project, ProjectStatus } from '../types'
 import { addDays, fmt, today, uid, weekStart, workDaysBetween } from '../lib/dates'
 import { buckets, projectHours, projectRange, projectStaffing } from '../lib/forecast'
 import { ELECTRICAL_PHASES, OTHER_PHASES, PROJECT_COLORS } from '../lib/templates'
-import { Field, Modal, Seg, StatusPill, fmtN } from '../components/ui'
+import { ConfirmButton, Field, Modal, Seg, StatusPill, fmtN } from '../components/ui'
 
 export function Projects({ open }: { open: (id: string) => void }) {
   const { db } = useStore()
@@ -149,7 +149,6 @@ export function ProjectDetail({ id, back }: { id: string; back: () => void }) {
     pr.phases = pr.phases.filter((ph) => ph.id !== pid)
   })
   const del = () => {
-    if (!confirm(`Delete ${p.name}? Assignments to it are removed.`)) return
     update((d) => { d.projects = d.projects.filter((x) => x.id !== id); d.assignments = d.assignments.filter((a) => a.projectId !== id) })
     back()
   }
@@ -162,7 +161,7 @@ export function ProjectDetail({ id, back }: { id: string; back: () => void }) {
       <button className="btn link" onClick={back}>← All projects</button>
       <div className="page-head" style={{ marginTop: 8 }}>
         <div className="row"><i className="dot" style={{ background: p.color, width: 14, height: 14 }} /><h1 style={{ margin: 0 }}>{p.name}</h1><StatusPill status={p.status} win={p.winProbability} /></div>
-        <button className="btn danger" onClick={del}>Delete project</button>
+        <ConfirmButton label="Delete project" confirmLabel="Click again to delete (assignments too)" onConfirm={del} />
       </div>
 
       <div className="card">

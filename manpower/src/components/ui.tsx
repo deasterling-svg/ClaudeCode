@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { ProjectStatus } from '../types'
 import type { Flag } from '../lib/forecast'
 
@@ -53,6 +53,16 @@ export function Field({ label, children }: { label: string; children: ReactNode 
       <span>{label}</span>
       {children}
     </label>
+  )
+}
+
+/** Two-step button instead of window.confirm (blocked in sandboxed frames). */
+export function ConfirmButton({ label, confirmLabel, onConfirm, className = 'btn danger', style }: { label: string; confirmLabel: string; onConfirm: () => void; className?: string; style?: React.CSSProperties }) {
+  const [armed, setArmed] = useState(false)
+  return (
+    <button className={className} style={style} onBlur={() => setArmed(false)} onClick={() => (armed ? onConfirm() : setArmed(true))}>
+      {armed ? confirmLabel : label}
+    </button>
   )
 }
 

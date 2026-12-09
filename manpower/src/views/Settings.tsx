@@ -1,14 +1,15 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useStore } from '../store'
 import type { DB } from '../types'
 import { uid } from '../lib/dates'
-import { Field } from '../components/ui'
+import { ConfirmButton, Field } from '../components/ui'
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export function Settings() {
   const { db, update, reset, replace } = useStore()
   const fileRef = useRef<HTMLInputElement>(null)
+  const [msg, setMsg] = useState('')
   const s = db.settings
 
   const exportJson = () => {
@@ -23,8 +24,9 @@ export function Settings() {
       const data = JSON.parse(await f.text()) as DB
       if (!data.people || !data.projects || !data.skills) throw new Error('Not a CrewCast export')
       replace(data)
+      setMsg('Imported.')
     } catch (e) {
-      alert('Could not import: ' + (e as Error).message)
+      setMsg('Could not import: ' + (e as Error).message)
     }
   }
 
@@ -88,8 +90,9 @@ export function Settings() {
             <button className="btn" onClick={exportJson}>Export JSON</button>
             <button className="btn" onClick={() => fileRef.current?.click()}>Import JSON</button>
             <input ref={fileRef} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} />
-            <button className="btn danger" onClick={() => confirm('Replace all data with the demo data?') && reset()}>Reset demo data</button>
+            <ConfirmButton label="Reset demo data" confirmLabel="Click again: replaces all data" onConfirm={reset} />
           </div>
+          {msg && <div className="small" style={{ marginTop: 8 }}>{msg}</div>}
         </div>
       </div>
     </div>
