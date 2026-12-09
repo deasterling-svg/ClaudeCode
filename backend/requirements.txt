@@ -1,0 +1,8 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pymupdf>=1.24
+openpyxl>=3.1
+mpxj>=13.0
+JPype1>=1.5
+pytest>=8
