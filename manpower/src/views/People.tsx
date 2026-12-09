@@ -55,7 +55,7 @@ export function People() {
                   const next = db.availability.filter((a) => a.personId === p.id && a.end >= t && a.status !== 'denied').sort((a, b) => a.start.localeCompare(b.start))[0]
                   return (
                     <tr key={p.id} className="click" onClick={() => setEdit(p)}>
-                      <td><b>{p.name}</b>{p.planned && <span className="pill" style={{ marginLeft: 6 }}>planned</span>}<div className="small muted">{ROLES.find((r) => r.value === p.role)?.label}</div></td>
+                      <td><b>{p.name}</b>{p.planned && <span className="pill" style={{ marginLeft: 6 }}>planned</span>}{p.linked && <span className="pill" style={{ marginLeft: 6 }} title="Has signed in to CrewCast">app ✓</span>}<div className="small muted">{ROLES.find((r) => r.value === p.role)?.label}</div></td>
                       <td>{skill.get(p.skillId)?.name}</td>
                       <td>{p.crewId ? crew.get(p.crewId)?.name : <span className="muted">–</span>}</td>
                       <td>{now.length ? now.map((a) => <div key={a.id} className="row small"><i className="dot" style={{ background: project.get(a.projectId)?.color }} />{project.get(a.projectId)?.name}{a.allocation < 100 ? ` (${a.allocation}%)` : ''}</div>) : <span className="flag surplus">Free</span>}</td>
@@ -144,7 +144,7 @@ function PersonModal({ initial, onClose }: { initial: Partial<Person>; onClose: 
         </Field>
         <Field label="App access"><select value={p.role} onChange={(e) => setP({ ...p, role: e.target.value as AppRole })}>{ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}</select></Field>
         <Field label="Phone"><input type="text" value={p.phone ?? ''} onChange={(e) => setP({ ...p, phone: e.target.value })} /></Field>
-        <Field label="Email"><input type="email" value={p.email ?? ''} onChange={(e) => setP({ ...p, email: e.target.value })} /></Field>
+        <Field label="Email (they sign in with this)"><input type="email" value={p.email ?? ''} onChange={(e) => setP({ ...p, email: e.target.value })} /></Field>
         <Field label={p.planned ? 'Target start date' : 'Hire date'}><input type="date" value={p.startDate ?? ''} onChange={(e) => setP({ ...p, startDate: e.target.value })} /></Field>
         <Field label="End date (optional)"><input type="date" value={p.endDate ?? ''} onChange={(e) => setP({ ...p, endDate: e.target.value || null })} /></Field>
       </div>

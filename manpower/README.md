@@ -40,20 +40,33 @@ npm run build    # static site in manpower/dist
 In Netlify: **Add new site → Import from Git →** choose this repo and branch, then deploy. No settings are needed.
 Any static host works (Vercel, Cloudflare Pages); serve `manpower/dist`.
 
-## Current limits (v1 preview)
+## Modes
 
-* **Data lives in the viewer's browser** (localStorage), with export and import as JSON. The demo data's dates are relative to today.
-* **No sign-in yet.** The "Viewing as" switcher stands in for logins.
+* **Cloud** (production): set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Sign-in by emailed code or link, one
+  company per electrical sub, data in Postgres with row-level security, live updates between users, change history
+  (Activity page). Setup steps are in **[SETUP.md](SETUP.md)**.
+* **Demo**: without those variables, data stays in the browser and a "Viewing as" switcher stands in for sign-in.
 
-## Next step: real multi-user
+## How saving works
 
-`supabase/schema.sql` is the multi-tenant database: one company per electrical sub, row-level security,
-and crew members limited to their own assignments and time-off requests. To switch over:
-1. Create a Supabase project and run the schema.
-2. Replace `load`/`update` in `src/store.tsx` with Supabase queries. The types in `src/types.ts` mirror the tables.
-3. Add email or magic-link sign-in and invite crew by email or phone.
-4. Add a trigger so that crew-created requests for types needing approval are always `pending`.
+Screens edit an in-memory copy of the company's data. The store diffs it against the last saved state and writes only
+changed rows, batched while you type (`src/data/remote.ts`). If the database refuses a change, the app shows why and
+reloads. Changes from other users arrive through Supabase Realtime.
 
-Later: certifications with expiry dates, apprentice-to-journeyman ratio checks, importing estimates
-and GC schedules (the repo's `frontend/` Schedule Trade Filter already parses GC schedules),
-notifications, and integrations.
+## Tests
+
+| Command | What it checks |
+|---|---|
+| `npm test` | Forecast math, save diffs, CSV import |
+| `DATABASE_URL=… npm run test:db` | Migration plus access rules: companies isolated, crew limited to their own data, requests forced to pending, audit log |
+| `DATABASE_URL=… npm run test:integration` | The app's real save/load code against Postgres + PostgREST with the production rules (needs the `postgrest` binary) |
+
+GitHub Actions runs all three on every push that touches `manpower/` (`.github/workflows/crewcast.yml`).
+
+## Still to do for production
+
+* Read-only schedule view for foremen; text-message sign-in for crew; notifications (email, text or push).
+* Installable phone app (PWA) and offline support for crew.
+* Error monitoring (Sentry), separate staging and production Supabase projects.
+* Drag-and-drop schedule, certifications with expiry dates, apprentice ratio checks, saved forecast scenarios.
+* Billing (Stripe) and self sign-up limits once it's sold as a product.

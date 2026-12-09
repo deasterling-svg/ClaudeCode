@@ -7,7 +7,7 @@ import { ConfirmButton, Field } from '../components/ui'
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export function Settings() {
-  const { db, update, reset, replace } = useStore()
+  const { db, update, reset, replace, cloud, loadSample } = useStore()
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
   const s = db.settings
@@ -85,13 +85,25 @@ export function Settings() {
 
         <div className="card">
           <h2>Data</h2>
-          <p className="small muted">This preview keeps data in this browser only. Export a backup, or load demo data again.</p>
-          <div className="row">
-            <button className="btn" onClick={exportJson}>Export JSON</button>
-            <button className="btn" onClick={() => fileRef.current?.click()}>Import JSON</button>
-            <input ref={fileRef} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} />
-            <ConfirmButton label="Reset demo data" confirmLabel="Click again: replaces all data" onConfirm={reset} />
-          </div>
+          {cloud ? (
+            <>
+              <p className="small muted">Your data is saved in the CrewCast database, backed up daily. Export a copy any time.</p>
+              <div className="row">
+                <button className="btn" onClick={exportJson}>Export JSON</button>
+                {db.projects.length === 0 && <ConfirmButton className="btn" label="Load sample crews & projects" confirmLabel="Click again to add sample data" onConfirm={() => { loadSample(); setMsg('Sample data added.') }} />}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="small muted">Demo mode keeps data in this browser only. Export a backup, or load demo data again.</p>
+              <div className="row">
+                <button className="btn" onClick={exportJson}>Export JSON</button>
+                <button className="btn" onClick={() => fileRef.current?.click()}>Import JSON</button>
+                <input ref={fileRef} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} />
+                <ConfirmButton label="Reset demo data" confirmLabel="Click again: replaces all data" onConfirm={reset} />
+              </div>
+            </>
+          )}
           {msg && <div className="small" style={{ marginTop: 8 }}>{msg}</div>}
         </div>
       </div>

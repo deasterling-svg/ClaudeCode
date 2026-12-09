@@ -29,6 +29,7 @@ export interface Person {
   startDate: ISODate // hire date (future = planned hire)
   endDate?: ISODate | null // termination / end of contract
   planned?: boolean // a hire you are planning, not yet on payroll
+  linked?: boolean // has signed in to the app (read-only, set by the server)
 }
 
 export interface Crew {

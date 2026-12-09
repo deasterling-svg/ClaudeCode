@@ -8,6 +8,9 @@ import { ProjectDetail, Projects } from './views/Projects'
 import { TimeOff } from './views/TimeOff'
 import { MyPortal } from './views/MyPortal'
 import { Settings } from './views/Settings'
+import { Import } from './views/Import'
+import { Activity } from './views/Activity'
+import { CreateCompany, Loading, SignIn } from './views/Auth'
 
 const NAV = [
   { id: 'dashboard', label: 'Dashboard' },
@@ -16,6 +19,8 @@ const NAV = [
   { id: 'projects', label: 'Projects & bids' },
   { id: 'people', label: 'Crew & people' },
   { id: 'timeoff', label: 'Time off' },
+  { id: 'import', label: 'Import' },
+  { id: 'activity', label: 'Activity', cloudOnly: true },
   { id: 'settings', label: 'Settings' },
 ]
 
@@ -31,7 +36,16 @@ function useHashRoute(): [string, (r: string) => void] {
 }
 
 export function App() {
-  const { db, viewer, setViewer } = useStore()
+  const { cloud, status, message } = useStore()
+  if (cloud && status === 'loading') return <Loading />
+  if (cloud && status === 'signed-out') return <SignIn />
+  if (cloud && status === 'no-company') return <CreateCompany />
+  if (cloud && status === 'error') return <Loading text={'Something went wrong: ' + message} />
+  return <Main />
+}
+
+function Main() {
+  const { db, viewer, setViewer, cloud, saveState, message, setMessage, session, signOut, role } = useStore()
   const [route, go] = useHashRoute()
   const me = viewer.personId ? db.people.find((p) => p.id === viewer.personId) : null
   const crewView = me && (me.role === 'crew' || me.role === 'foreman')
@@ -47,6 +61,8 @@ export function App() {
   else if (view === 'people') body = <People />
   else if (view === 'timeoff') body = <TimeOff />
   else if (view === 'settings') body = <Settings />
+  else if (view === 'import') body = <Import />
+  else if (view === 'activity' && cloud) body = <Activity />
   else body = <Dashboard go={go} />
 
   return (
@@ -57,24 +73,41 @@ export function App() {
         {crewView ? (
           <button className="nav active">My schedule</button>
         ) : (
-          NAV.map((n) => (
+          NAV.filter((n) => cloud || !n.cloudOnly).map((n) => (
             <button key={n.id} className={'nav' + (view === n.id || (n.id === 'projects' && view === 'project') ? ' active' : '')} onClick={() => go(n.id)}>
               {n.label}
               {n.id === 'timeoff' && pending > 0 && <span className="badge">{pending}</span>}
             </button>
           ))
         )}
-        <div className="side-foot">
-          Viewing as (demo – sign-in comes later)
-          <select value={viewer.personId ?? ''} onChange={(e) => setViewer({ personId: e.target.value || null })}>
-            <option value="">Office / admin</option>
-            {db.people.filter((p) => !p.planned).map((p) => (
-              <option key={p.id} value={p.id}>{p.name} ({p.role})</option>
-            ))}
-          </select>
-        </div>
+        {cloud ? (
+          <div className="side-foot" style={{ display: 'block' }}>
+            <div style={{ color: '#fff' }}>{db.people.find((p) => p.id === viewer.personId)?.name ?? session?.user.email}</div>
+            <div>{db.settings.companyName} · {role}</div>
+            <div style={{ marginTop: 6 }}>{saveState === 'saving' ? 'Saving…' : saveState === 'error' ? '⚠ Not saved' : '✓ All changes saved'}</div>
+            <button className="btn sm" style={{ marginTop: 8, background: 'transparent', color: '#dfe7f1', borderColor: '#2c4a6e' }} onClick={signOut}>Sign out</button>
+          </div>
+        ) : (
+          <div className="side-foot">
+            Demo mode: viewing as
+            <select value={viewer.personId ?? ''} onChange={(e) => setViewer({ personId: e.target.value || null })}>
+              <option value="">Office / admin</option>
+              {db.people.filter((p) => !p.planned).map((p) => (
+                <option key={p.id} value={p.id}>{p.name} ({p.role})</option>
+              ))}
+            </select>
+          </div>
+        )}
       </nav>
-      <main className="main">{body}</main>
+      <main className="main">
+        {message && (
+          <div className="answer no" style={{ marginTop: 0, marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
+            <span>{message}</span>
+            <button className="btn sm" onClick={() => setMessage('')}>Dismiss</button>
+          </div>
+        )}
+        {body}
+      </main>
     </div>
   )
 }
