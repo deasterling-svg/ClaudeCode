@@ -4,13 +4,27 @@ Upload a general contractor's schedule in almost any format. The app finds every
 activity, tags each one with its trade (HVAC, electrical, drywall and others), and lets you
 filter, view a timeline and export to Excel.
 
+## Use it
+
+**Everything runs in the browser.** The schedule file is never uploaded: parsing (pdf.js, ExcelJS),
+classification and the Excel export all happen in the viewer's tab, in a background worker.
+
+* Shared as a claude.ai artifact, built from `frontend/` (`npm run build` → `frontend/dist`).
+* Or host `frontend/dist` on any static web server or file share; it uses relative paths and needs no backend.
+* Development: `cd frontend && npm install && npm run dev`.
+
+The browser engine lives in `frontend/src/engine/` (`pdf.ts`, `tabular.ts`, `native.ts`, `classifier.ts`,
+`export.ts`). `taxonomy.json` is generated from `backend/app/classify/taxonomy.py`; the Python
+`backend/` remains the reference implementation and test bed (and still offers MPXJ for `.mpp`).
+
 ## What it reads
 
 | Format | How |
 |---|---|
 | **PDF** printouts from Primavera P6, MS Project, Procore-style web schedulers and similar tools | Detects the column headers, ignores the Gantt area, rebuilds rows (including wrapped names) and recovers the WBS hierarchy from band colors, bold text and indentation |
 | **Excel / CSV** | Finds the header row automatically. Hierarchy comes from an outline-level or WBS column, or from bold rows and indentation |
-| **MS Project** `.mpp` `.mpx` `.xml`, **Primavera P6** `.xer` / PMXML, Asta `.pp` and more | [MPXJ](https://www.mpxj.org) (needs Java) |
+| **Primavera P6** `.xer` and P6 XML, **MS Project** XML | Read directly in the browser |
+| **MS Project** `.mpp` | Not readable in the browser: save as XML from MS Project (or use the Python backend, which uses [MPXJ](https://www.mpxj.org)) |
 
 Scanned or image-only PDFs aren't supported yet (planned: OCR plus the AI fallback).
 

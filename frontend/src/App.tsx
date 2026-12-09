@@ -25,6 +25,7 @@ export default function App() {
   const [rules, setRules] = useState<CustomRule[]>(loadRules);
   const [showRules, setShowRules] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [progress, setProgress] = useState<string>("");
 
   useEffect(() => { getTaxonomy().then(setTax).catch((e) => setError(String(e.message || e))); }, []);
 
@@ -34,7 +35,8 @@ export default function App() {
     setBusy(file.name);
     setError(null);
     try {
-      const res = await parseSchedule(file, rules);
+      setProgress("");
+      const res = await parseSchedule(file, rules, (d, t) => setProgress(`Page ${d} of ${t}`));
       setData(res);
       setTasks(res.tasks);
       setOverrides(new Map());
@@ -142,7 +144,7 @@ export default function App() {
     return (
       <div className="landing">
         <header className="brand"><h1>Schedule Trade Filter</h1><p>Pull every HVAC, electrical, drywall or other trade activity out of any GC schedule.</p></header>
-        <Upload onFile={onFile} busy={busy} error={error} />
+        <Upload onFile={onFile} busy={busy} error={error} progress={progress} />
       </div>
     );
   }
@@ -161,14 +163,14 @@ export default function App() {
           <button className="secondary" onClick={() => setShowRules(true)}>Custom rules{rules.length ? ` (${rules.length})` : ""}</button>
           <label className="secondary button-like">
             New schedule
-            <input type="file" hidden accept=".pdf,.xlsx,.xlsm,.csv,.xer,.xml,.mpp,.mpx,.pmxml,.pp" onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+            <input type="file" hidden accept=".pdf,.xlsx,.xlsm,.csv,.tsv,.txt,.xer,.xml,.pmxml,.mpp" onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
           </label>
           <button onClick={doExport} disabled={exporting || !visible.length}>{exporting ? "Exporting…" : `Export ${visible.length.toLocaleString()} to Excel`}</button>
         </div>
       </header>
       {(error || data.warnings.length > 0 || busy) && (
         <div className="banner">
-          {busy && <span>Working: {busy}…</span>}
+          {busy && <span>Working: {busy}…{progress ? ` ${progress}` : ""}</span>}
           {error && <span className="error">{error}</span>}
           {data.warnings.map((w) => <span key={w}>{w}</span>)}
         </div>

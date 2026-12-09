@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 
-const ACCEPT = ".pdf,.xlsx,.xlsm,.csv,.xer,.xml,.mpp,.mpx,.pmxml,.pp";
+const ACCEPT = ".pdf,.xlsx,.xlsm,.csv,.tsv,.txt,.xer,.xml,.pmxml,.mpp";
 
-export function Upload({ onFile, busy, error }: { onFile: (f: File) => void; busy: string | null; error: string | null }) {
+export function Upload({ onFile, busy, error, progress }: { onFile: (f: File) => void; busy: string | null; error: string | null; progress?: string }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   return (
@@ -26,11 +26,13 @@ export function Upload({ onFile, busy, error }: { onFile: (f: File) => void; bus
         <>
           <div className="spinner" />
           <p className="dz-title">Reading {busy}…</p>
+          {progress && <p className="dz-sub">{progress}</p>}
         </>
       ) : (
         <>
           <p className="dz-title">Drop a GC schedule here, or click to choose a file</p>
-          <p className="dz-sub">PDF (P6, MS Project, Procore and other exports) · Excel / CSV · MS Project (.mpp, .xml) · Primavera P6 (.xer, .xml)</p>
+          <p className="dz-sub">PDF (P6, MS Project, Procore and other exports) · Excel / CSV · Primavera P6 (.xer, .xml) · MS Project (.xml)</p>
+          <p className="dz-note">Your file is read in this browser tab. It is not uploaded anywhere.</p>
         </>
       )}
       {error && <p className="error">{error}</p>}

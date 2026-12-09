@@ -1,0 +1,1764 @@
+{
+ "trades": [
+  {
+   "id": "precon",
+   "label": "Preconstruction, Design & Permits",
+   "group": "General & Admin",
+   "csi": "00/01",
+   "kw": {
+    "3": [
+     "schematic design",
+     "design development",
+     "construction documents?",
+     "(?:50|60|75|90|95|100) cds?",
+     "\\d+% ?cds?",
+     "\\bdd set",
+     "gmp",
+     "guaranteed maximum price",
+     "permit(?:s|ting)?",
+     "plan review",
+     "building permit",
+     "notice to proceed",
+     "ntp",
+     "rfp",
+     "bid(?:s|ding)?",
+     "buyout",
+     "subcontract(?:s|or)? (?:award|procurement|selection)",
+     "trade partner (?:award|selection)",
+     "zoning",
+     "plat",
+     "entitlements?",
+     "design build team",
+     "preconstruction",
+     "precon",
+     "a ?e (?:design|review)",
+     "site plan",
+     "preliminary plan",
+     "final plan",
+     "civil design",
+     "loi",
+     "letter of intent",
+     "pcco",
+     "easements?",
+     "planning commission",
+     "trustee meeting",
+     "doc(?:ument)? development"
+    ],
+    "2": [
+     "design",
+     "contract(?:ing)?",
+     "award",
+     "approvals?",
+     "page turn meeting"
+    ]
+   }
+  },
+  {
+   "id": "general_conditions",
+   "label": "General Conditions & Site Logistics",
+   "group": "General & Admin",
+   "csi": "01 50",
+   "kw": {
+    "3": [
+     "mobiliz(?:e|ation)",
+     "demobiliz(?:e|ation)",
+     "tower crane",
+     "crawler crane",
+     "crane",
+     "hoist (?:down|up|removal|install)",
+     "hoist",
+     "personnel hoist",
+     "buck ?hoists?",
+     "man ?hoist",
+     "construction hoist",
+     "site logistics",
+     "temp(?:orary)? facilities",
+     "job ?site trailers?",
+     "field office",
+     "trailers?",
+     "scaffold(?:ing)?",
+     "barricades?",
+     "traffic control",
+     "temp(?:orary)? fenc(?:e|ing)",
+     "construction fenc(?:e|ing)",
+     "construction entrance",
+     "construction walls?",
+     "temp(?:orary)? walls?",
+     "temp provisions",
+     "dust (?:barrier|partition|control)",
+     "icra",
+     "infection control",
+     "weather days?",
+     "rain days?",
+     "holidays?",
+     "floor protection",
+     "hoarding",
+     "dumpsters?",
+     "overall (?:construction )?duration"
+    ],
+    "2": [
+     "logistics",
+     "temporary",
+     "temp\\b",
+     "safety",
+     "shutdowns?"
+    ]
+   }
+  },
+  {
+   "id": "inspections",
+   "label": "Inspections & Authorities (AHJ)",
+   "group": "General & Admin",
+   "csi": "01 45",
+   "kw": {
+    "3": [
+     "tco",
+     "certificate of occupancy",
+     "temporary certificate",
+     "ahj",
+     "fire marshal",
+     "city inspections?",
+     "state inspections?",
+     "final inspections?",
+     "building final",
+     "dhsr",
+     "health department",
+     "elevator inspection",
+     "special inspections?",
+     "third party inspections?",
+     "cover inspections?",
+     "above ceiling inspections?"
+    ],
+    "1": [
+     "inspections?",
+     "inspect"
+    ]
+   }
+  },
+  {
+   "id": "commissioning",
+   "label": "Commissioning (Cx)",
+   "group": "General & Admin",
+   "csi": "01 91",
+   "kw": {
+    "3": [
+     "commissioning",
+     "cx",
+     "functional performance tests?(?:ing)?",
+     "fpt",
+     "pfcl?",
+     "pre ?functional(?: checklists?)?",
+     "retro ?commissioning",
+     "integrated systems? test(?:ing)?",
+     "ist",
+     "systems? testing"
+    ],
+    "1": [
+     "start ?up",
+     "certif(?:y|ication|ications)"
+    ]
+   }
+  },
+  {
+   "id": "closeout",
+   "label": "Punch, Cleaning & Closeout",
+   "group": "General & Admin",
+   "csi": "01 77",
+   "kw": {
+    "3": [
+     "punch ?lists?",
+     "punch(?:ing)?",
+     "final clean(?:ing)?",
+     "rough clean(?:ing)?",
+     "construction clean(?:ing)?",
+     "close ?out",
+     "turnover",
+     "o ?and ?m",
+     "owner training",
+     "as ?builts?",
+     "substantial completion",
+     "final completion",
+     "occupancy",
+     "move ?in",
+     "owner occupancy",
+     "client occupancy",
+     "warranty",
+     "attic stock"
+    ],
+    "2": [
+     "clean(?:ing)?",
+     "training",
+     "completion"
+    ]
+   }
+  },
+  {
+   "id": "demolition",
+   "label": "Demolition & Abatement",
+   "group": "Sitework",
+   "csi": "02 41 / 02 80",
+   "kw": {
+    "3": [
+     "demo(?:lition|lish(?:ed|ing)?)?",
+     "selective demo",
+     "abatement",
+     "asbestos",
+     "haz ?mat",
+     "lead paint",
+     "mold remediation",
+     "tear ?off",
+     "make safe"
+    ],
+    "1": [
+     "remove existing",
+     "removal"
+    ]
+   }
+  },
+  {
+   "id": "earthwork",
+   "label": "Earthwork, Excavation & Erosion Control",
+   "group": "Sitework",
+   "csi": "31 10-31 30",
+   "kw": {
+    "3": [
+     "mass ex(?:cavation)?",
+     "excavat(?:e|ion|ing)",
+     "grading",
+     "rough grad(?:e|ing)",
+     "fine grad(?:e|ing)",
+     "cut (?:and )?fill",
+     "backfill",
+     "embankment",
+     "compaction",
+     "proof ?roll(?:ing)?",
+     "clearing (?:and )?grubbing",
+     "clear (?:and )?grub",
+     "strip(?:ping)? topsoil",
+     "top ?soil",
+     "building pad",
+     "undercut",
+     "subgrade",
+     "(?:lime|cement|soil) stabiliz(?:ation|e)",
+     "lime(?: soil)?",
+     "haul roads?",
+     "stabiliz(?:e|ation)",
+     "erosion control",
+     "swppp",
+     "silt fenc(?:e|ing)",
+     "sediment",
+     "dewatering",
+     "dewatering wells",
+     "site survey",
+     "survey(?:ing)?",
+     "staking",
+     "earthwork",
+     "dirt work",
+     "over ?ex(?:cavation)?",
+     "spoils",
+     "import fill",
+     "export"
+    ],
+    "2": [
+     "site ?work",
+     "sitework",
+     "site prep(?:aration)?",
+     "stone base",
+     "site clearing"
+    ]
+   }
+  },
+  {
+   "id": "deep_foundations",
+   "label": "Piles, Deep Foundations & Shoring",
+   "group": "Sitework",
+   "csi": "31 40-31 60",
+   "kw": {
+    "3": [
+     "piles?",
+     "piling",
+     "drilled piers?",
+     "drilled shafts?",
+     "caissons?",
+     "auger ?cast",
+     "aggregate piers?",
+     "geo ?piers?",
+     "rammed aggregate",
+     "shoring",
+     "soldier piles?",
+     "lagging",
+     "tie ?backs?",
+     "sheet pil(?:e|es|ing)",
+     "secant",
+     "soil nail(?:s|ing)?",
+     "underpinning",
+     "micro ?piles?",
+     "rock anchors?",
+     "helical piers?",
+     "earth retention"
+    ]
+   }
+  },
+  {
+   "id": "site_utilities",
+   "label": "Site Utilities (Storm, Sanitary, Water)",
+   "group": "Sitework",
+   "csi": "33",
+   "kw": {
+    "3": [
+     "storm (?:sewer|drain|line|pipe|structures?|system)",
+     "storm ?water",
+     "sanitary (?:sewer|line|main|lateral)",
+     "sewer (?:tap|line|main)",
+     "water main",
+     "water ?lines?",
+     "water service",
+     "(?:domestic|fire|sewer) (?:and )?(?:fire )?taps?",
+     "domestic (?:and )?fire tap",
+     "wet taps?",
+     "laterals?",
+     "lateral connections?",
+     "manholes?",
+     "catch basins?",
+     "inlets?",
+     "culverts?",
+     "detention (?:pond|basin|system)",
+     "retention pond",
+     "underground utilit(?:y|ies)",
+     "site utilit(?:y|ies)",
+     "utility relocation",
+     "lift station",
+     "oil water separator",
+     "hydrants?",
+     "water live",
+     "permanent water",
+     "site water",
+     "water meters?",
+     "gas (?:line|service|main)",
+     "utility (?:company|connections?)",
+     "sanitary",
+     "sewer",
+     "cdot encroachment",
+     "encroachment permit"
+    ],
+    "2": [
+     "utilit(?:y|ies)",
+     "storm",
+     "structures"
+    ]
+   }
+  },
+  {
+   "id": "paving",
+   "label": "Paving, Curbs & Site Concrete",
+   "group": "Sitework",
+   "csi": "32 10",
+   "kw": {
+    "3": [
+     "asphalt",
+     "paving",
+     "pave",
+     "mill (?:and )?overlay",
+     "milling",
+     "curb (?:and )?gutter",
+     "curbs?",
+     "sidewalks?",
+     "drive approach(?:es)?",
+     "aggregate base",
+     "striping",
+     "pavement markings?",
+     "parking lots?",
+     "roadways?",
+     "roundabout",
+     "wheel stops?",
+     "parking",
+     "dumpster pad",
+     "aprons?",
+     "site concrete",
+     "flatwork",
+     "access drive",
+     "truck court",
+     "heavy duty pavement",
+     "concrete pavement",
+     "base course",
+     "surface course",
+     "binder course",
+     "pavement"
+    ],
+    "2": [
+     "stone base"
+    ]
+   }
+  },
+  {
+   "id": "landscape",
+   "label": "Landscaping, Irrigation & Fencing",
+   "group": "Sitework",
+   "csi": "32 30-32 90",
+   "kw": {
+    "3": [
+     "landscap(?:e|ing)",
+     "irrigation",
+     "sod",
+     "seed(?:ing)?",
+     "hydro ?seed(?:ing)?",
+     "planting",
+     "trees?",
+     "mulch",
+     "fenc(?:e|ing)",
+     "gates?",
+     "site furnishings?",
+     "retaining walls?",
+     "playground",
+     "water feature",
+     "benches",
+     "pavers?",
+     "turf",
+     "hardscape",
+     "perimeter fencing"
+    ]
+   }
+  },
+  {
+   "id": "concrete",
+   "label": "Concrete & Reinforcing",
+   "group": "Structure",
+   "csi": "03",
+   "kw": {
+    "3": [
+     "concrete",
+     "conc",
+     "footings?",
+     "spread (?:footings?|foundations?)",
+     "continuous (?:wall )?footings?",
+     "wall footings?",
+     "column pad footings?",
+     "pad footings?",
+     "grade beams?",
+     "pile caps?",
+     "slab on grade",
+     "sog",
+     "somd",
+     "slab on (?:metal )?deck",
+     "elevated slabs?",
+     "deck pours?",
+     "pour(?:s|ing)?",
+     "pour ?back(?: strip)?",
+     "place concrete",
+     "form(?:s|work|ing)?",
+     "rebar",
+     "reinforc(?:e|ing|ement)",
+     "wreck(?: and reshore)?",
+     "post ?tension(?:ing|ed)?",
+     "stress(?:ing)?",
+     "re ?shor(?:e|es|ing)",
+     "strip forms",
+     "shear walls?",
+     "elevator pits?",
+     "dock pits?",
+     "topping slab",
+     "cast in place",
+     "pour stair pans",
+     "cip",
+     "embeds?",
+     "anchor bolts?",
+     "foundations?",
+     "foundation walls?",
+     "slabs?",
+     "structural slab",
+     "mat foundation",
+     "cure",
+     "curing",
+     "underslab",
+     "vapor barrier",
+     "warehouse slab",
+     "infill slab",
+     "housekeeping pads?",
+     "equipment pads?",
+     "stem walls?",
+     "pier caps?",
+     "columns? (?:pour|form)",
+     "core walls?",
+     "podium"
+    ],
+    "2": [
+     "columns?",
+     "decks?",
+     "walls? (?:pour|form)"
+    ]
+   }
+  },
+  {
+   "id": "precast",
+   "label": "Precast & Tilt-Up",
+   "group": "Structure",
+   "csi": "03 40",
+   "kw": {
+    "3": [
+     "precast",
+     "pre cast",
+     "tilt ?up",
+     "tilt ?walls?",
+     "double tees?",
+     "hollow ?core",
+     "precast panels?"
+    ]
+   }
+  },
+  {
+   "id": "masonry",
+   "label": "Masonry",
+   "group": "Structure",
+   "csi": "04",
+   "kw": {
+    "3": [
+     "masonry",
+     "cmu",
+     "block walls?",
+     "brick(?: masonry)?",
+     "stone veneer",
+     "cast stone",
+     "manufactured stone",
+     "mortar",
+     "grout(?:ed|ing)? cells?",
+     "masonry veneer",
+     "glass block"
+    ],
+    "1": [
+     "block",
+     "grout"
+    ]
+   }
+  },
+  {
+   "id": "structural_steel",
+   "label": "Structural Steel & Metal Deck",
+   "group": "Structure",
+   "csi": "05 10 / 05 30",
+   "kw": {
+    "3": [
+     "structural steel",
+     "steel erection",
+     "erect(?:ing)? steel",
+     "steel",
+     "joists?",
+     "girders?",
+     "metal deck(?:ing)?",
+     "roof deck(?:ing)?",
+     "decking",
+     "moment frames?",
+     "braced? frames?",
+     "trusses",
+     "leaf trusses",
+     "y columns",
+     "skin steel",
+     "steel detailing",
+     "detail(?:ing)? .*steel",
+     "steel (?:columns?|beams?|framing)",
+     "shear studs?",
+     "bolt up",
+     "plumb (?:and )?bolt",
+     "top out (?:steel|structure)",
+     "topping out"
+    ],
+    "2": [
+     "detailing",
+     "beams?"
+    ],
+    "1": [
+     "erect(?:ion)?"
+    ]
+   }
+  },
+  {
+   "id": "misc_metals",
+   "label": "Misc. Metals, Stairs & Railings",
+   "group": "Structure",
+   "csi": "05 50",
+   "kw": {
+    "3": [
+     "misc(?:ellaneous)? metals?",
+     "metal fabrications?",
+     "stairs?(?! \\d)",
+     "set stairs",
+     "stair (?:towers?|stringers?)",
+     "railings?",
+     "handrails?",
+     "guardrails?",
+     "ladders?",
+     "roof access ladder",
+     "bollards?",
+     "lintels?",
+     "davits?",
+     "davit system",
+     "ornamental metals?",
+     "grating",
+     "dock (?:pit )?angles?",
+     "embed angles?",
+     "edge angles?",
+     "relief angles?",
+     "screen walls?",
+     "roof screens?",
+     "bird deterr?ent",
+     "embed plates?",
+     "support steel",
+     "hangers and supports",
+     "metal stairs?"
+    ],
+    "2": [
+     "canop(?:y|ies)"
+    ]
+   }
+  },
+  {
+   "id": "carpentry",
+   "label": "Rough Carpentry & Wood Framing",
+   "group": "Structure",
+   "csi": "06 10",
+   "kw": {
+    "3": [
+     "rough carpentry",
+     "wood framing",
+     "wood trusses",
+     "sheathing",
+     "plywood",
+     "wood blocking",
+     "backing",
+     "nailers?",
+     "carpentry",
+     "wood stud"
+    ],
+    "1": [
+     "blocking"
+    ]
+   }
+  },
+  {
+   "id": "waterproofing",
+   "label": "Waterproofing, Air Barrier & Sealants",
+   "group": "Envelope",
+   "csi": "07 10 / 07 25 / 07 90",
+   "kw": {
+    "3": [
+     "waterproof(?:ing)?",
+     "damp ?proof(?:ing)?",
+     "air barrier",
+     "awb",
+     "air (?:and )?water barrier",
+     "weather barrier",
+     "weather resistive barrier",
+     "wrb",
+     "building wrap",
+     "tyvek",
+     "joint sealants?",
+     "sealants?",
+     "caulk(?:ing)?",
+     "expansion joints?",
+     "traffic coating",
+     "below grade waterproofing",
+     "blindside",
+     "water test(?:ing)?",
+     "misc(?:ellaneous)? waterproofing",
+     "envelope"
+    ]
+   }
+  },
+  {
+   "id": "roofing",
+   "label": "Roofing & Sheet Metal Flashing",
+   "group": "Envelope",
+   "csi": "07 50-07 70",
+   "kw": {
+    "3": [
+     "roofing",
+     "re ?roof(?:ing)?",
+     "roof membrane",
+     "tpo",
+     "epdm",
+     "pvc roof(?:ing)?",
+     "built ?up roof(?:ing)?",
+     "bur",
+     "modified bitumen",
+     "mod bit",
+     "shingles?",
+     "standing seam",
+     "copings?",
+     "metal coping",
+     "parapet caps?",
+     "metal trim",
+     "flashing",
+     "gutters?",
+     "downspouts?",
+     "roof hatch(?:es)?",
+     "edge metal",
+     "crickets?",
+     "tapered insulation",
+     "roof insulation",
+     "dry ?in",
+     "dried ?in",
+     "vegetative roof",
+     "green roof",
+     "roof pavers"
+    ],
+    "2": [
+     "roof",
+     "sheet metal"
+    ]
+   }
+  },
+  {
+   "id": "cladding",
+   "label": "Exterior Cladding, Panels & EIFS",
+   "group": "Envelope",
+   "csi": "07 40 / 07 24",
+   "kw": {
+    "3": [
+     "metal panels?",
+     "wall panels?",
+     "insulated metal panels?",
+     "imp",
+     "acm",
+     "composite panels?",
+     "eifs",
+     "stucco",
+     "siding",
+     "fiber cement",
+     "terra ?cotta",
+     "rain ?screen",
+     "soffits?",
+     "cladding",
+     "fascia",
+     "exterior panels?",
+     "exterior skin",
+     "phenolic panels?"
+    ],
+    "1": [
+     "skin",
+     "exterior"
+    ]
+   }
+  },
+  {
+   "id": "fireproofing",
+   "label": "Fireproofing & Firestopping",
+   "group": "Envelope",
+   "csi": "07 81 / 07 84",
+   "kw": {
+    "3": [
+     "fire ?proof(?:ing)?",
+     "sfrm",
+     "spray(?:ed)? fire ?proof(?:ing)?",
+     "intumescent",
+     "fire ?stop(?:ping)?",
+     "fire caulk(?:ing)?",
+     "fire safing",
+     "safing",
+     "smoke seals?",
+     "penetration seals?"
+    ]
+   }
+  },
+  {
+   "id": "glazing",
+   "label": "Glazing, Curtain Wall & Storefront",
+   "group": "Envelope",
+   "csi": "08 40-08 80",
+   "kw": {
+    "3": [
+     "glazing",
+     "glass",
+     "curtain ?walls?",
+     "storefronts?",
+     "windows?",
+     "skylights?",
+     "window walls?",
+     "glass framing",
+     "security glass",
+     "punched windows",
+     "sunshades?",
+     "glass rail(?:ing)?s?",
+     "glass partitions",
+     "interior glazing",
+     "clerestory"
+    ],
+    "2": [
+     "cw"
+    ]
+   }
+  },
+  {
+   "id": "doors",
+   "label": "Doors, Frames & Hardware",
+   "group": "Envelope",
+   "csi": "08 10 / 08 30 / 08 70",
+   "kw": {
+    "3": [
+     "doors?",
+     "door frames?",
+     "hollow metal",
+     "hm frames?",
+     "(?:door )?hardware",
+     "overhead doors?",
+     "coiling doors?",
+     "rolling doors?",
+     "roll ?up doors?",
+     "dock doors?",
+     "sectional doors?",
+     "access (?:doors?|panels?)",
+     "automatic doors?",
+     "auto doors?",
+     "sliding doors?",
+     "frames? (?:set|install)",
+     "set (?:door )?frames",
+     "fire shutters?",
+     "counter shutters?"
+    ]
+   }
+  },
+  {
+   "id": "drywall",
+   "label": "Drywall, Metal Framing & Acoustic Insulation",
+   "group": "Interiors",
+   "csi": "09 20",
+   "kw": {
+    "3": [
+     "drywall",
+     "dry ?wall",
+     "wall? covers?",
+     "gyp(?:sum)?(?: board)?",
+     "gwb",
+     "sheet ?rock",
+     "wall ?board",
+     "metal studs?",
+     "studs?",
+     "frame (?:walls?|ceilings?|soffits?|furr ?downs?|bulkheads?|partitions?|hard ceilings?|and top ?out|top ?out|corridor|priority)",
+     "framing",
+     "top ?out",
+     "top track(?: clips)?",
+     "wall layout",
+     "layout (?:and )?(?:top track|walls?|furr)",
+     "furr(?:ing)? ?downs?",
+     "furring",
+     "bulkheads?",
+     "hard (?:lid|ceilings?)",
+     "hard lid ceilings?",
+     "hang (?:and )?finish",
+     "hang(?:ing)? (?:drywall|board|walls?|gyp|rock|ceilings?)",
+     "tape (?:and )?(?:float|finish|mud|bed)",
+     "mud (?:and )?tape",
+     "tape float",
+     "tape and float",
+     "float (?:and )?sand",
+     "fire tape",
+     "sound batts?",
+     "sound (?:attenuation )?insulation",
+     "acoustic(?:al)? insulation",
+     "batt insulation",
+     "shaft ?walls?",
+     "partitions?",
+     "priority walls?",
+     "wall covers?",
+     "close ?up",
+     "close ?in",
+     "in ?wall blocking",
+     "deflection track",
+     "ceiling framing",
+     "top rock",
+     "rock (?:walls?|ceilings?)",
+     "one side",
+     "second side",
+     "(?:1st|2nd|first|second) side",
+     "cold formed (?:metal )?framing",
+     "cfmf",
+     "light gauge (?:framing|metal)",
+     "finish walls?",
+     "walls? (?:and )?ceilings?",
+     "level 5 finish",
+     "skim coat"
+    ],
+    "2": [
+     "frame",
+     "layout",
+     "blocking",
+     "insulation"
+    ],
+    "1": [
+     "wall?s?",
+     "(?:non )?priority wall?s?"
+    ]
+   }
+  },
+  {
+   "id": "ceilings",
+   "label": "Acoustical Ceilings (ACT)",
+   "group": "Interiors",
+   "csi": "09 50",
+   "kw": {
+    "3": [
+     "ceiling grid",
+     "grid",
+     "ceiling tiles?",
+     "act",
+     "acoustic(?:al)? ceilings?",
+     "lay ?in ceilings?",
+     "acoustic(?:al)? (?:ceiling )?tiles?",
+     "wood ceilings?",
+     "specialty ceilings?",
+     "baffles",
+     "clouds",
+     "drop ceilings?",
+     "suspended ceilings?"
+    ],
+    "2": [
+     "ceilings?"
+    ]
+   }
+  },
+  {
+   "id": "flooring",
+   "label": "Flooring",
+   "group": "Interiors",
+   "csi": "09 60",
+   "kw": {
+    "3": [
+     "floor(?:ing)?",
+     "floor finish(?:es)?",
+     "carpet(?:ing)?",
+     "carpet tiles?",
+     "vct",
+     "lvt",
+     "lvp",
+     "vinyl (?:floor(?:ing)?|tiles?|plank)",
+     "sheet vinyl",
+     "rubber (?:floor(?:ing)?|base|tiles?)",
+     "resilient",
+     "epoxy(?: floor(?:ing)?)?",
+     "polished concrete",
+     "concrete polish(?:ing)?",
+     "sealed concrete",
+     "seal(?:ed)? concrete",
+     "terrazzo",
+     "(?:wall|rubber|cove|resilient) base",
+     "floor prep",
+     "self ?level(?:l)?(?:ing|er)",
+     "lvlt",
+     "floor leveling",
+     "moisture mitigation",
+     "raised (?:access )?floor(?:ing)?",
+     "access floor(?:ing)?",
+     "wood floor(?:ing)?",
+     "athletic floor(?:ing)?",
+     "walk ?off mats?"
+    ],
+    "1": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "tile",
+   "label": "Tile & Stone",
+   "group": "Interiors",
+   "csi": "09 30",
+   "kw": {
+    "3": [
+     "hard til+e",
+     "ceramic",
+     "porcelain",
+     "wall tile",
+     "floor tile",
+     "tile",
+     "backsplash",
+     "stone (?:tile|flooring|countertops?)",
+     "quarry tile",
+     "mosaic"
+    ]
+   }
+  },
+  {
+   "id": "painting",
+   "label": "Painting & Wall Coverings",
+   "group": "Interiors",
+   "csi": "09 90 / 09 70",
+   "kw": {
+    "3": [
+     "paint(?:ing)?",
+     "prime(?:r)?",
+     "primer",
+     "(?:1st|first|2nd|second|final|finish) coat",
+     "wall ?coverings?",
+     "vinyl wall ?covering",
+     "vwc",
+     "frp",
+     "fiberglass reinforced panels?",
+     "stain(?:ing)?",
+     "touch ?up",
+     "special coatings?",
+     "high performance coatings?"
+    ],
+    "1": [
+     "coatings?"
+    ]
+   }
+  },
+  {
+   "id": "specialties",
+   "label": "Specialties (Div 10)",
+   "group": "Specialties & Equipment",
+   "csi": "10",
+   "kw": {
+    "3": [
+     "div(?:ision)? 10",
+     "specialties",
+     "specialit(?:y|ies)",
+     "toilet accessories",
+     "toilet partitions?",
+     "restroom accessories",
+     "bath(?:room)? accessories",
+     "corner guards?",
+     "wall protection",
+     "crash rails?",
+     "bumper rails?",
+     "signage",
+     "signs?",
+     "wayfinding",
+     "lockers?",
+     "fire extinguishers?(?: cabinets?)?",
+     "fecs?",
+     "knox box(?:es)?",
+     "mirrors?",
+     "(?:white|marker|tack) ?boards?",
+     "visual display(?: boards?)?",
+     "cubicle curtains?(?: tracks?)?",
+     "privacy curtains?",
+     "iv tracks?",
+     "operable partitions?",
+     "flag ?poles?",
+     "mailboxes",
+     "postal specialties",
+     "shelving",
+     "wire mesh partitions",
+     "louvers?",
+     "accessories"
+    ]
+   }
+  },
+  {
+   "id": "equipment",
+   "label": "Equipment (Div 11)",
+   "group": "Specialties & Equipment",
+   "csi": "11",
+   "kw": {
+    "3": [
+     "food ?service",
+     "kitchen equipment",
+     "commercial kitchen",
+     "dock levell?ers?",
+     "dock (?:seals?|shelters?|equipment|bumpers?|locks?)",
+     "loading dock equipment",
+     "appliances?",
+     "laundry equipment",
+     "medical equipment",
+     "lab(?:oratory)? equipment",
+     "fume hoods?",
+     "athletic equipment",
+     "projection screens?",
+     "owner (?:furnished )?equipment",
+     "ofoi",
+     "ofci",
+     "(?:waste|trash) compactors?",
+     "inspection machines?",
+     "walk ?in (?:cooler|freezer)s?",
+     "coolers?",
+     "freezers?",
+     "sterilizers?",
+     "imaging equipment",
+     "mri",
+     "ct scanner",
+     "linac",
+     "x ray",
+     "vault equipment",
+     "pneumatic tube"
+    ],
+    "1": [
+     "equipment"
+    ]
+   }
+  },
+  {
+   "id": "furnishings",
+   "label": "Furnishings & FF&E (Div 12)",
+   "group": "Specialties & Equipment",
+   "csi": "12",
+   "kw": {
+    "3": [
+     "ff ?and ?e",
+     "ffe",
+     "furniture",
+     "window treatments?",
+     "blinds",
+     "roller shades?",
+     "shades",
+     "entrance mats?",
+     "artwork",
+     "seating",
+     "casework (?:furniture|systems)"
+    ]
+   }
+  },
+  {
+   "id": "millwork",
+   "label": "Millwork & Casework",
+   "group": "Specialties & Equipment",
+   "csi": "06 40 / 12 30",
+   "kw": {
+    "3": [
+     "millwork",
+     "casework",
+     "cabinets?",
+     "base cabinets",
+     "upper cabinets",
+     "countertops?",
+     "counter tops?",
+     "solid surface",
+     "quartz tops?",
+     "architectural woodwork",
+     "wood paneling",
+     "reception desks?",
+     "nurse stations?",
+     "vanit(?:y|ies)",
+     "window sills?",
+     "finish carpentry",
+     "trim carpentry"
+    ]
+   }
+  },
+  {
+   "id": "special_construction",
+   "label": "Special Construction (Div 13)",
+   "group": "Specialties & Equipment",
+   "csi": "13",
+   "kw": {
+    "3": [
+     "radiation shielding",
+     "lead (?:lined|shielding)",
+     "shielding",
+     "rf shielding",
+     "mri shielding",
+     "faraday",
+     "clean ?rooms?",
+     "pre ?engineered (?:metal )?buildings?",
+     "peb",
+     "modular buildings?",
+     "vaults?",
+     "swimming pools?",
+     "pools?",
+     "water storage tanks?",
+     "storage tanks?",
+     "tanks?",
+     "sound booths?",
+     "cold storage"
+    ]
+   }
+  },
+  {
+   "id": "conveying",
+   "label": "Elevators & Conveying (Div 14)",
+   "group": "Specialties & Equipment",
+   "csi": "14",
+   "kw": {
+    "3": [
+     "elevators?",
+     "escalators?",
+     "moving walks?(?:ways?)?",
+     "dumbwaiters?",
+     "pneumatic tubes?",
+     "p ?tubes?",
+     "hoistways?",
+     "elevator rails?",
+     "wheelchair lifts?",
+     "platform lifts?",
+     "material lifts?",
+     "elevator cabs?",
+     "elevator machine",
+     "vertical transportation",
+     "car rails"
+    ],
+    "1": [
+     "lifts?"
+    ]
+   }
+  },
+  {
+   "id": "material_handling",
+   "label": "Baggage & Material Handling (Div 41)",
+   "group": "Specialties & Equipment",
+   "csi": "41",
+   "kw": {
+    "3": [
+     "bhs",
+     "baggage",
+     "cbis",
+     "cbra",
+     "carousels?",
+     "conveyors?",
+     "bag screening",
+     "sortation",
+     "material handling",
+     "ticketing lines",
+     "make ?up units?",
+     "bag claim",
+     "racking",
+     "pallet racks?",
+     "cranes? and hoists",
+     "bridge cranes?"
+    ]
+   }
+  },
+  {
+   "id": "mep_general",
+   "label": "MEP General / Coordination",
+   "group": "MEP & Fire",
+   "csi": "20",
+   "kw": {
+    "3": [
+     "mepf?(?: fp)?",
+     "bim coordination",
+     "coordination drawings",
+     "clash (?:detection|avoidance)",
+     "correct clashes",
+     "procure sleeves",
+     "sleeves?(?: and inserts)?",
+     "inserts",
+     "oh rough",
+     "overhead rough(?: ?in)?",
+     "rough ?in overhead mep",
+     "in ?wall rough",
+     "iw rough",
+     "oh complete",
+     "in ?wall complete",
+     "oh close ?up",
+     "in ?wall (?:inspection|close ?up)",
+     "spool(?:ing)? drawings?",
+     "shop drawings per",
+     "coordination",
+     "mep trim",
+     "mep (?:rough|devices|fixtures|ceiling)",
+     "utility rough ?in",
+     "i ?w rough",
+     "in ?walls?",
+     "trades? rough ?in",
+     "mechanical electrical plumbing"
+    ],
+    "1": [
+     "rough ?in",
+     "rough",
+     "trim ?out"
+    ]
+   }
+  },
+  {
+   "id": "fire_protection",
+   "label": "Fire Protection / Sprinkler (Div 21)",
+   "group": "MEP & Fire",
+   "csi": "21",
+   "kw": {
+    "3": [
+     "fire protection",
+     "fire sprinklers?",
+     "sprinklers?",
+     "sprinkler (?:mains?|branch|heads?|drops?|trim|piping)",
+     "standpipes?",
+     "fire pumps?",
+     "jockey pumps?",
+     "fire hose valves?",
+     "hose valves?",
+     "siamese(?: connections?)?",
+     "fire department connections?",
+     "fire (?:line|service|riser|main)s?",
+     "fdc",
+     "pre ?action",
+     "dry pipe",
+     "wet pipe",
+     "fire suppression",
+     "suppression systems?",
+     "clean agent",
+     "fm ?200",
+     "novec",
+     "kitchen hood suppression",
+     "fp (?:rough|mains?|branch|trim|heads)"
+    ],
+    "2": [
+     "fp",
+     "suppression"
+    ]
+   }
+  },
+  {
+   "id": "plumbing",
+   "label": "Plumbing (Div 22)",
+   "group": "MEP & Fire",
+   "csi": "22",
+   "kw": {
+    "3": [
+     "plumbing",
+     "plumber",
+     "domestic water",
+     "domestic (?:hot|cold) water",
+     "dcw",
+     "dhw",
+     "hot water",
+     "cold water",
+     "waste (?:and )?vent",
+     "dwv",
+     "under ?slab plumbing",
+     "underground plumbing",
+     "ug plumbing",
+     "plumbing (?:rough|trim|fixtures)",
+     "water closets?",
+     "lavator(?:y|ies)",
+     "urinals?",
+     "sinks?",
+     "faucets?",
+     "drinking fountains?",
+     "water heaters?",
+     "med(?:ical)? ?gas",
+     "medgas",
+     "nitrous",
+     "oxygen",
+     "roof drains?",
+     "floor drains?",
+     "trench drains?",
+     "grease (?:trap|interceptor)s?",
+     "backflow(?: preventers?)?",
+     "rpz",
+     "cleanouts?",
+     "gas piping",
+     "natural gas",
+     "booster pumps?",
+     "ro ?di",
+     "lab(?:oratory)? gas(?:es)?",
+     "acid waste",
+     "storm (?:leaders?|drainage piping)",
+     "overflow drains?",
+     "sump pumps?",
+     "sewage ejectors?",
+     "interceptors?",
+     "eyewash(?:es)?",
+     "emergency showers?",
+     "plumb"
+    ],
+    "2": [
+     "waste",
+     "vent(?:s|ing)?",
+     "domestic",
+     "drains?",
+     "vacuum",
+     "compressed air"
+    ],
+    "1": [
+     "fixtures?",
+     "water",
+     "gas",
+     "piping",
+     "pipe"
+    ]
+   }
+  },
+  {
+   "id": "hvac",
+   "label": "HVAC / Mechanical (Div 23)",
+   "group": "MEP & Fire",
+   "csi": "23",
+   "kw": {
+    "3": [
+     "hvac",
+     "duct(?:work)?",
+     "duct (?:rough|mains?|risers?|shafts?|branch|connections?)",
+     "vertical duct",
+     "grilles?",
+     "registers?",
+     "diffusers?",
+     "grds?",
+     "vavs?",
+     "vav box(?:es)?",
+     "terminal units?",
+     "ahus?",
+     "air handl(?:er|ers|ing units?)",
+     "rtus?",
+     "roof ?top units?",
+     "doas",
+     "ervs?",
+     "hrvs?",
+     "fcus?",
+     "fan coils?(?: units?)?",
+     "exhaust fans?",
+     "chillers?",
+     "boilers?",
+     "cooling towers?",
+     "heat pumps?",
+     "split systems?",
+     "mini ?splits?",
+     "condensing units?",
+     "unit heaters?",
+     "cuhs?",
+     "chw",
+     "hhw",
+     "chilled water",
+     "heating (?:hot )?water",
+     "condenser water",
+     "hydronics?",
+     "hydronic piping",
+     "refrigerant(?: piping)?",
+     "refrigeration",
+     "vrf",
+     "vrv",
+     "dampers?",
+     "fire dampers?",
+     "smoke dampers?",
+     "fsds?",
+     "tab",
+     "test (?:and )?balance",
+     "testing (?:and )?balanc(?:e|ing)",
+     "air balance",
+     "water balance",
+     "permanent hvac",
+     "temp(?:orary)? hvac",
+     "mechanical piping",
+     "mech piping",
+     "process piping",
+     "steam(?: piping)?",
+     "condensate",
+     "kitchen hoods?",
+     "hood exhaust",
+     "mechanical equipment",
+     "insulat(?:e|ion) (?:of )?(?:duct|ductwork|piping|pipe)s?",
+     "(?:duct|pipe|piping) insulation",
+     "insulate duct(?: piping)?",
+     "exhaust",
+     "make ?up air",
+     "maus?",
+     "air devices",
+     "pumps? (?:set|install)",
+     "set (?:unit|pumps?)",
+     "leak testing",
+     "heat exchangers?",
+     "(?:sound )?attenuators?",
+     "cooling",
+     "heating",
+     "ventilation"
+    ],
+    "2": [
+     "mechanical",
+     "mech",
+     "fans?",
+     "spool",
+     "air"
+    ]
+   }
+  },
+  {
+   "id": "controls",
+   "label": "Building Automation & Controls (Div 25)",
+   "group": "MEP & Fire",
+   "csi": "25",
+   "kw": {
+    "3": [
+     "controls",
+     "bas",
+     "bms",
+     "ddc",
+     "building automation",
+     "energy management",
+     "temperature controls",
+     "control wiring",
+     "controls (?:rough|trim|programming)",
+     "btl",
+     "ems"
+    ]
+   }
+  },
+  {
+   "id": "electrical",
+   "label": "Electrical (Div 26)",
+   "group": "MEP & Fire",
+   "csi": "26",
+   "kw": {
+    "3": [
+     "electrical",
+     "electric(?: service)?",
+     "elec",
+     "conduits?",
+     "wir(?:es?|ing|ed)",
+     "terminat(?:e|ions?) wires?",
+     "dp cans?",
+     "guts",
+     "pull boxes",
+     "pull (?:branch )?wire",
+     "wire pull(?:ing)?",
+     "homeruns?",
+     "branch (?:wire|circuits?|conduit)",
+     "feeders?",
+     "switch ?gear",
+     "swgr",
+     "(?:normal|emergency|life safety|critical) (?:power|gear|branch)",
+     "panel ?boards?",
+     "switch ?boards?",
+     "harmonic filters?",
+     "capacitor banks?",
+     "distribution panels?",
+     "electrical panels?",
+     "transformers?",
+     "xfmrs?",
+     "mdp",
+     "msb",
+     "ses",
+     "mccs?",
+     "ups",
+     "pdus?",
+     "generators?",
+     "gensets?",
+     "ats",
+     "automatic transfer switch(?:es)?",
+     "transfer switch(?:es)?",
+     "permanent power",
+     "temp(?:orary)? power",
+     "energiz(?:e|ation)",
+     "utility power",
+     "service entrance",
+     "electric service",
+     "lighting",
+     "light fixtures?",
+     "luminaires?",
+     "lights?",
+     "site lighting",
+     "light poles?",
+     "pole bases?",
+     "lighting controls",
+     "receptacles?",
+     "switches",
+     "duct ?banks?",
+     "grounding",
+     "lightning protection",
+     "cable trays?",
+     "bus ?(?:way|duct)",
+     "solar",
+     "pv(?: system)?",
+     "photovoltaic",
+     "ev charg(?:er|ers|ing)",
+     "power to \\w+",
+     "power (?:and )?data",
+     "power poles?",
+     "disconnects?",
+     "vfds?",
+     "motor controls?",
+     "cables?",
+     "pull distribution cables",
+     "electrical (?:rough|trim)",
+     "breakers?",
+     "metering"
+    ],
+    "2": [
+     "power",
+     "gear",
+     "panels?",
+     "devices",
+     "fixtures?"
+    ]
+   }
+  },
+  {
+   "id": "low_voltage",
+   "label": "Communications / Low Voltage (Div 27)",
+   "group": "MEP & Fire",
+   "csi": "27",
+   "kw": {
+    "3": [
+     "low voltage",
+     "lv",
+     "telecom(?:munications)?",
+     "tele ?data",
+     "voice (?:and )?data",
+     "data",
+     "structured cabling",
+     "fiber(?: optic)?",
+     "cat ?6a?",
+     "network",
+     "idfs?",
+     "mdfs?",
+     "telephone",
+     "audio ?visual",
+     "av",
+     "a ?v systems?",
+     "das",
+     "distributed antenna",
+     "errcs",
+     "erces",
+     "bda",
+     "public address",
+     "paging",
+     "nurse call",
+     "intercom",
+     "catv",
+     "wireless access points?",
+     "waps?",
+     "data communications",
+     "communications",
+     "rtls",
+     "(?:data|equipment|server|network|telecom) racks?",
+     "set racks?",
+     "clock systems?",
+     "two way radio",
+     "cabling"
+    ]
+   }
+  },
+  {
+   "id": "security",
+   "label": "Security & Access Control (Div 28)",
+   "group": "MEP & Fire",
+   "csi": "28 10-28 20",
+   "kw": {
+    "3": [
+     "access control",
+     "card readers?",
+     "cctv",
+     "cameras?",
+     "video surveillance",
+     "intrusion(?: detection)?",
+     "duress(?: devices| alarms?)?",
+     "security systems?",
+     "security (?:rough|trim|devices)",
+     "electronic locks?",
+     "infant protection",
+     "panic buttons?"
+    ],
+    "2": [
+     "security"
+    ]
+   }
+  },
+  {
+   "id": "fire_alarm",
+   "label": "Fire Alarm (Div 28 46)",
+   "group": "MEP & Fire",
+   "csi": "28 46",
+   "kw": {
+    "3": [
+     "fire alarm(?: devices| system| trim(?: out)?| rough)?",
+     "fa (?:rough|trim|devices|panel)",
+     "smoke detectors?",
+     "horn strobes?",
+     "strobes?",
+     "pull stations?",
+     "facp",
+     "notification appliances?",
+     "mass notification",
+     "fire alarm trim"
+    ],
+    "2": [
+     "fa"
+    ]
+   }
+  }
+ ],
+ "locations": [
+  "(?:elec(?:trical)?|mech(?:anical)?|tel(?:e)?com|it|idf|mdf|data|fire pump|plumbing|janitor|ahu|boiler|chiller|generator|pump|sprinkler|riser|switchgear|gear|fan|electric) (?:rm|room|rooms|closets?|yard|penthouse|mezzanine|platform|house|building|shaft)s?",
+  "mech(?:anical)? penthouse",
+  "in (?:the )?(?:hard )?ceilings?(?: tiles?)?",
+  "in ceiling tiles?",
+  "in (?:hard|act) ceilings?",
+  "at (?:hard )?ceilings?",
+  "@ hard ceilings?",
+  "(?:at|on|to) (?:the )?roofs?",
+  "bup roof",
+  "roof level",
+  "(?:high|low) roof",
+  "penthouse",
+  "stair \\d+\\w*",
+  "stairs? (?:[a-z]|\\d+)(?= levels?)",
+  "elevator \\d+",
+  "levels? \\d+[a-z]?(?: \\d+)?",
+  "lvl ?\\d+",
+  "area [a-z0-9]+",
+  "phase \\d+",
+  "ph \\d+",
+  "zone [a-z0-9]+",
+  "(?:north|south|east|west) elevation"
+ ],
+ "activity_types": [
+  [
+   "Milestone",
+   [
+    "milestone",
+    "\\bntp\\b",
+    "substantial completion",
+    "final completion"
+   ]
+  ],
+  [
+   "Submittal / Design",
+   [
+    "submit(?:tal|tals)?",
+    "shop drawings?",
+    "spool drawings?",
+    "coordination drawings?",
+    "review(?:ed)?",
+    "approv(?:e|al|als)",
+    "design",
+    "drawings?",
+    "rfi",
+    "permit",
+    "clash",
+    "mock ?up",
+    "samples?",
+    "selection",
+    "prepare"
+   ]
+  ],
+  [
+   "Procurement",
+   [
+    "procure(?:ment)?",
+    "fabricat(?:e|ion)",
+    "\\bfab\\b",
+    "deliver(?:y|ies)?",
+    "lead ?times?",
+    "order(?:ing)?",
+    "buyout",
+    "award",
+    "release",
+    "purchase"
+   ]
+  ],
+  [
+   "Inspection / Testing",
+   [
+    "inspect(?:ion|ions)?",
+    "\\btest(?:ing|s)?\\b",
+    "\\btab\\b",
+    "balanc(?:e|ing)",
+    "commission(?:ing)?",
+    "\\bcx\\b",
+    "start ?up",
+    "certif(?:y|ication|ications)",
+    "pfc",
+    "fpt",
+    "walk ?through",
+    "\\btco\\b"
+   ]
+  ],
+  [
+   "Closeout",
+   [
+    "punch",
+    "clean(?:ing)?",
+    "close ?out",
+    "turnover",
+    "training",
+    "o ?& ?m",
+    "as ?builts?"
+   ]
+  ]
+ ]
+}
